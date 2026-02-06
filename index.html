@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGSI Evolution | ISO 27001 & 27002 - Experiencia Interactiva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary: #0a0a12;
+            --secondary: #13132a;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --text: #f8fafc;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --glass: rgba(255, 255, 255, 0.08);
+            --gradient-1: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            --gradient-2: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            --gradient-3: linear-gradient(135deg, var(--accent-green), var(--accent-yellow));
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Animaciones globales */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: var(--shadow); }
+            50% { box-shadow: var(--shadow-glow); }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Partículas de fondo */
+        #particles-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        /* Navegación con efectos */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(10, 10, 18, 0.98);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            animation: bounce 3s infinite;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            animation: rotate 20s linear infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: left 0.4s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-cta:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Hero Section con efectos especiales */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+            top: 50%;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            animation: pulse 2s infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, 
+                var(--text) 0%, 
+                var(--accent-cyan) 30%, 
+                var(--accent-purple) 70%, 
+                var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(6, 182, 212, 0.1);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .stat-number::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 3px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Secciones con efectos de entrada */
+        .section {
+            padding: 8rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            color: var(--accent-cyan);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+            padding: 0.5rem 1.5rem;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 30px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 4px;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Tarjetas animadas */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        /* Grids con animaciones escalonadas */
+        .grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        .grid-item {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Ciclo PDCA con animaciones */
+        .pdca-container {
+            max-width: 1000px;
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .pdca-track {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .pdca-track::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--accent-blue), 
+                var(--accent-cyan), 
+                var(--accent-purple), 
+                var(--accent-green));
+            z-index: 1;
+            border-radius: 4px;
+            animation: glow 2s infinite;
+        }
+
+        .pdca-phase {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 180px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .pdca-phase:hover {
+            transform: scale(1.1);
+        }
+
+        .pdca-circle {
+            width: 90px;
+            height: 90px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            border: 4px solid transparent;
+            transition: all 0.5s ease;
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .pdca-phase.active .pdca-circle {
+            background: var(--gradient-1);
+            color: white;
+            border-color: white;
+            transform: scale(1.2);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        /* Juego Interactivo */
+        .game-container {
+            background: linear-gradient(135deg, 
+                rgba(19, 19, 42, 0.9), 
+                rgba(30, 41, 59, 0.9));
+            border-radius: 25px;
+            padding: 4rem;
+            margin-top: 4rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                transparent 0%, 
+                rgba(59, 130, 246, 0.1) 50%, 
+                transparent 100%);
+            animation: rotate 15s linear infinite;
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        .game-scenario {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2.5rem;
+            border-left: 5px solid var(--accent-cyan);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .game-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-option:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .game-option.selected {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--accent-green);
+            transform: scale(1.05);
+        }
+
+        .game-option.correct {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: var(--accent-green);
+            animation: pulse 1s infinite;
+        }
+
+        .game-option.incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .game-result {
+            min-height: 100px;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .result-success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--accent-green);
+        }
+
+        .result-error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid #ef4444;
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s infinite;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Footer animado */
+        .footer {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            padding: 6rem 5% 2rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links li:hover {
+            transform: translateX(10px);
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Badges animados */
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+            border: 2px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .badge-cyan {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+            border: 2px solid rgba(6, 182, 212, 0.4);
+        }
+
+        .badge-purple {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+            border: 2px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 2px solid rgba(16, 185, 129, 0.4);
+        }
+
+        /* Acordeón con animaciones */
+        .accordion {
+            margin-top: 3rem;
+        }
+
+        .accordion-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .accordion-header {
+            padding: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .accordion-header:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .accordion-content {
+            padding: 0 1.8rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 0 1.8rem 1.8rem;
+            max-height: 1000px;
+        }
+
+        .accordion-icon {
+            transition: transform 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-1);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Botón flotante */
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 992px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .pdca-track { flex-wrap: wrap; justify-content: center; gap: 2rem; }
+            .pdca-track::before { display: none; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero-stats { flex-wrap: wrap; justify-content: center; }
+            .game-container { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Partículas de fondo -->
+    <div id="particles-container"></div>
+
+    <!-- Botón flotante -->
+    <div class="floating-btn" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <span>SGSI Evolution</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">Inicio</a></li>
+            <li><a href="#iso27001" class="nav-link">ISO 27001</a></li>
+            <li><a href="#iso27002" class="nav-link">ISO 27002</a></li>
+            <li><a href="#juego" class="nav-link">Juego</a></li>
+            <li><a href="#devsecops" class="nav-link">DevSecOps</a></li>
+            <li><a href="#certificacion" class="nav-link">Certificación</a></li>
+        </ul>
+        <button class="nav-cta" onclick="scrollToSection('#juego')">
+            <i class="fas fa-gamepad"></i> Jugar Ahora
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <div class="hero-orb orb-1"></div>
+            <div class="hero-orb orb-2"></div>
+            <div class="hero-orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="grid-item" style="animation-delay: 0.2s">
+                <span class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    ISO/IEC 27001 & 27002 - EDICIÓN INTERACTIVA
+                </span>
+                <h1 class="hero-title">
+                    <span class="title-gradient">Implementación de SGSI</span><br>
+                    <span style="font-size: 3rem;">Para Organizaciones Tecnológicas</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Descubre el poder de la seguridad de la información a través de una experiencia interactiva única. 
+                    Aprende, juega y domina los controles de seguridad con animaciones espectaculares.
+                </p>
+                <div class="hero-actions">
+                    <a href="#iso27001" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Comenzar Aventura
+                    </a>
+                    <a href="#juego" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Jugar Simulador
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">93</div>
+                        <div class="stat-label">Controles Totales</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Fases PDCA</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Interactivo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Animaciones</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISO 27001 -->
+    <section id="iso27001" class="section">
+        <div class="section-header">
+            <span class="section-subtitle">Enfoque de Gestión</span>
+            <h2 class="section-title">ISO/IEC 27001</h2>
+            <p class="section-description">
+                Sistema de Gestión de Seguridad de la Información basado en la gestión de riesgos y el ciclo PDCA.
+            </p>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card grid-item" style="animation-delay: 0.2s">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="card-title">Contexto y Políticas</h3>
+                </div>
+                <p>Definición del alcance del SGSI, contexto organizacional, liderazgo de la Alta Dirección y políticas de seguridad.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-blue">Alcance</span>
+                    <span class="badge badge-blue">Liderazgo</span>
+                    <span class="badge badge-blue">Políticas</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">Análisis de Riesgos</h3>
+                </div>
+                <p>Inventario de activos, evaluación de amenazas y vulnerabilidades, cálculo de impacto y probabilidad.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-cyan">Activos</span>
+                    <span class="badge badge-cyan">Amenazas</span>
+                    <span class="badge badge-cyan">Tratamiento</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="card-title">Declaración de Aplicabilidad</h3>
+                </div>
+                <p>Documento obligatorio que lista los 93 controles del Anexo A, justificando cuáles se aplican y por qué.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-purple">Controles</span>
+                    <span class="badge badge-purple">Justificación</span>
+                    <span class="badge badge-purple">Vinculación</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ciclo PDCA Animado -->
+        <div style="margin-top: 6rem;">
+            <div class="section-header">
+                <h3 class="section-title">Ciclo PDCA de Mejora Continua</h3>
+                <p class="section-description">El corazón de ISO 27001: proceso iterativo que garantiza la eficacia del SGSI.</p>
+            </div>
+            
+            <div class="pdca-container">
+                <div class="pdca-track">
+                    <div class="pdca-phase active" onclick="showPDCADetail(0)">
+                        <div class="pdca-circle">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h4>Planificar</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Establecer políticas y objetivos</p>
+                    </div>
+                    <div class="pdca-phase" onclick="showPDCADetail(1)">
+                        <div class="pdca-circle">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h4>Hacer</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Implementar procesos</p>
+                    </div>
+                    <div class="pdca-phase" onclick="showPDCADetail(2)">
+                        <div class="pdca-circle">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>Verificar</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Monitorear y medir</p>
+                    </div>
+                    <div class="pdca-phase" onclick="showPDCADetail(3)">
+                        <div class="pdca-circle">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4>Actuar</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Mejorar continuamente</p>
+                    </div>
+                </div>
+                
+                <div id="pdca-detail" class="card" style="margin-top: 3rem; animation: fadeInUp 0.6s ease;">
+                    <h4>Planificar</h4>
+                    <p style="color: var(--text-secondary); margin: 1.5rem 0;">
+                        Establecer el contexto de la organización, definir la política de seguridad, identificar riesgos y establecer objetivos de seguridad.
+                    </p>
+                    <div class="grid grid-2" style="gap: 1.5rem; margin-top: 2rem;">
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; border: 2px solid rgba(59, 130, 246, 0.3);">
+                            <div style="color: var(--accent-blue); font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-file-alt"></i> Documentación
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                                Política de Seguridad, Alcance del SGSI, Inventario de Activos
+                            </div>
+                        </div>
+                        <div style="background: rgba(6, 182, 212, 0.1); padding: 1.5rem; border-radius: 12px; border: 2px solid rgba(6, 182, 212, 0.3);">
+                            <div style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-chart-line"></i> Análisis
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                                Evaluación de Riesgos, Plan de Tratamiento, Declaración de Aplicabilidad
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Juego Interactivo -->
+    <section id="juego" class="section" style="background: linear-gradient(135deg, rgba(19, 19, 42, 0.8), rgba(30, 41, 59, 0.8));">
+        <div class="section-header">
+            <span class="section-subtitle">Simulador Interactivo</span>
+            <h2 class="section-title">Juego de Auditoría SGSI</h2>
+            <p class="section-description">
+                Pon a prueba tus conocimientos sobre controles de seguridad en escenarios reales de auditoría.
+            </p>
+        </div>
+
+        <div class="game-container">
+            <h2 class="game-title">
+                <i class="fas fa-gamepad"></i> Simulador de Auditoría ISO 27001
+            </h2>
+            
+            <div id="game-status" class="game-scenario">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-question-circle"></i> Escenario de Auditoría
+                </h3>
+                <p id="game-scenario-text" style="font-size: 1.1rem;">
+                    Selecciona "Nuevo Juego" para comenzar una auditoría simulada.
+                </p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span class="badge badge-blue" id="game-category">Categoría: -</span>
+                    <span class="badge badge-cyan" id="game-difficulty">Dificultad: -</span>
+                    <span class="badge badge-purple" id="game-score">Puntaje: 0</span>
+                </div>
+            </div>
+            
+            <div id="game-options" class="game-options">
+                <!-- Las opciones se generarán dinámicamente -->
+            </div>
+            
+            <div id="game-result" class="game-result">
+                <!-- El resultado se mostrará aquí -->
+            </div>
+            
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="startNewGame()">
+                    <i class="fas fa-redo"></i> Nuevo Juego
+                </button>
+                <button class="btn btn-secondary" onclick="showHint()">
+                    <i class="fas fa-lightbulb"></i> Pista
+                </button>
+                <button class="btn" style="background: var(--gradient-2); color: white;" onclick="nextScenario()">
+                    <i class="fas fa-forward"></i> Siguiente
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabla de Puntuación -->
+        <div class="card" style="margin-top: 3rem; animation: fadeInUp 0.6s ease;">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent-cyan);">
+                <i class="fas fa-trophy"></i> Tabla de Puntuación
+            </h3>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="correct-answers">0</div>
+                    <div style="color: var(--text-secondary);">Preguntas Acertadas</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 900; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="total-questions">0</div>
+                    <div style="color: var(--text-secondary);">Preguntas Totales</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 900; background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="accuracy">0%</div>
+                    <div style="color: var(--text-secondary);">Precisión</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISO 27002 -->
+    <section id="iso27002" class="section">
+        <div class="section-header">
+            <span class="section-subtitle">Catálogo de Controles</span>
+            <h2 class="section-title">ISO/IEC 27002</h2>
+            <p class="section-description">
+                Guía de mejores prácticas con 93 controles organizados en 4 categorías temáticas.
+            </p>
+        </div>
+
+        <!-- Categorías Animadas -->
+        <div class="grid grid-4">
+            <div class="card grid-item" style="animation-delay: 0.2s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="card-title">Organizativos</h3>
+                </div>
+                <p style="color: var(--text-secondary);">37 controles: políticas, gobierno, proveedores y relaciones con terceros.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-blue">Políticas</span>
+                    <span class="badge badge-blue">Gobierno</span>
+                    <span class="badge badge-blue">Proveedores</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title">Personas</h3>
+                </div>
+                <p style="color: var(--text-secondary);">8 controles: formación, concienciación, teletrabajo y gestión del personal.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-purple">Formación</span>
+                    <span class="badge badge-purple">Concienciación</span>
+                    <span class="badge badge-purple">Teletrabajo</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="card-title">Físicos</h3>
+                </div>
+                <p style="color: var(--text-secondary);">14 controles: seguridad perimetral, CCTV, control de accesos físicos.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-green">Acceso Físico</span>
+                    <span class="badge badge-green">CCTV</span>
+                    <span class="badge badge-green">Protección</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.8s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-yellow));">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="card-title">Tecnológicos</h3>
+                </div>
+                <p style="color: var(--text-secondary);">34 controles: cifrado, gestión de vulnerabilidades, logging, redes.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge" style="background: rgba(236, 72, 153, 0.2); color: var(--accent-pink); border: 2px solid rgba(236, 72, 153, 0.4);">Cifrado</span>
+                    <span class="badge" style="background: rgba(245, 158, 11, 0.2); color: var(--accent-yellow); border: 2px solid rgba(245, 158, 11, 0.4);">Logging</span>
+                    <span class="badge" style="background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); border: 2px solid rgba(59, 130, 246, 0.4);">Redes</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles Interactivos -->
+        <div style="margin-top: 5rem;">
+            <div class="section-header">
+                <h3 class="section-title">Controles Interactivos</h3>
+                <p class="section-description">Haz clic en cada control para ver detalles y ejemplos de implementación.</p>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-user-shield"></i> Control de Accesos e Identidades</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Garantiza que solo el personal autorizado acceda a sistemas y datos. Incluye gestión de usuarios, principio de mínimo privilegio, autenticación robusta y uso de roles (RBAC).
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                            <span class="badge badge-blue">Gestión de Usuarios</span>
+                            <span class="badge badge-cyan">Autenticación MFA</span>
+                            <span class="badge badge-purple">Principio Mínimo Privilegio</span>
+                            <span class="badge badge-green">Revisiones Periódicas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-lock"></i> Criptografía y Gestión de Secretos</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Protege la confidencialidad e integridad mediante técnicas criptográficas. Incluye cifrado de datos en reposo y tránsito, gestión de claves y protección de secretos.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                            <span class="badge badge-blue">Cifrado TLS/SSL</span>
+                            <span class="badge badge-cyan">Gestión de Claves</span>
+                            <span class="badge badge-purple">Secret Management</span>
+                            <span class="badge badge-green">Algoritmos Fuertes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-chart-line"></i> Monitoreo y Registro de Eventos</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Registra actividades relevantes y supervisa activamente para detectar eventos de seguridad. Incluye SIEM/SOC, análisis forense y alertas automáticas.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                            <span class="badge badge-blue">Logging Centralizado</span>
+                            <span class="badge badge-cyan">SIEM/SOC</span>
+                            <span class="badge badge-purple">Alertas Automáticas</span>
+                            <span class="badge badge-green">Análisis Forense</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DevSecOps -->
+    <section id="devsecops" class="section" style="background: linear-gradient(135deg, rgba(19, 19, 42, 0.9), rgba(30, 41, 59, 0.9));">
+        <div class="section-header">
+            <span class="section-subtitle">Integración Moderna</span>
+            <h2 class="section-title">DevSecOps & SGSI</h2>
+            <p class="section-description">
+                Cómo integrar los controles de seguridad en pipelines CI/CD y metodologías ágiles.
+            </p>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card grid-item" style="animation-delay: 0.2s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="card-title">Shift-Left Security</h3>
+                </div>
+                <p>Integración temprana de controles de seguridad en el ciclo de desarrollo, desde el diseño hasta la implementación.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-purple">SAST</span>
+                    <span class="badge badge-purple">DAST</span>
+                    <span class="badge badge-purple">SCA</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="card-title">Automatización</h3>
+                </div>
+                <p>Automatización de controles de seguridad en pipelines CI/CD para cumplimiento continuo y auditorías automáticas.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-blue">IaC Scanning</span>
+                    <span class="badge badge-cyan">Container Security</span>
+                    <span class="badge badge-green">Policy as Code</span>
+                </div>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="card-title">Métricas y Compliance</h3>
+                </div>
+                <p>Monitoreo continuo de métricas de seguridad y dashboards para demostrar cumplimiento normativo en tiempo real.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge badge-green">SBOM</span>
+                    <span class="badge badge-blue">Dashboards</span>
+                    <span class="badge badge-cyan">KPIs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline DevSecOps -->
+        <div class="card" style="margin-top: 4rem; animation: fadeInUp 0.6s ease;">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent-cyan);">
+                <i class="fas fa-project-diagram"></i> Pipeline DevSecOps Integrado
+            </h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div style="text-align: center; flex: 1; min-width: 150px;">
+                    <div style="width: 60px; height: 60px; background: var(--gradient-1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h4>Plan</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Requisitos de seguridad</p>
+                </div>
+                <div style="text-align: center; flex: 1; min-width: 150px;">
+                    <div style="width: 60px; height: 60px; background: var(--gradient-2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Code</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">SAST/Secret Detection</p>
+                </div>
+                <div style="text-align: center; flex: 1; min-width: 150px;">
+                    <div style="width: 60px; height: 60px; background: var(--gradient-3); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h4>Build</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">SCA/Container Scan</p>
+                </div>
+                <div style="text-align: center; flex: 1; min-width: 150px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--accent-pink), var(--accent-yellow)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4>Test</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">DAST/IAST</p>
+                </div>
+                <div style="text-align: center; flex: 1; min-width: 150px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem;">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Deploy</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Policy Enforcement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificación -->
+    <section id="certificacion" class="section">
+        <div class="section-header">
+            <span class="section-subtitle">Proceso de Certificación</span>
+            <h2 class="section-title">Camino a la Certificación ISO 27001</h2>
+            <p class="section-description">
+                Descubre las etapas, requisitos y beneficios de obtener la certificación ISO 27001.
+            </p>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="card grid-item" style="animation-delay: 0.2s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="card-title">Pre-Certificación</h3>
+                </div>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;">Análisis de brechas (Gap Analysis)</li>
+                    <li style="margin-bottom: 0.8rem;">Definición del alcance del SGSI</li>
+                    <li style="margin-bottom: 0.8rem;">Evaluación de riesgos inicial</li>
+                    <li style="margin-bottom: 0.8rem;">Selección de organismo certificador</li>
+                </ul>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="card-title">Implementación</h3>
+                </div>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;">Desarrollo de documentación del SGSI</li>
+                    <li style="margin-bottom: 0.8rem;">Implementación de controles</li>
+                    <li style="margin-bottom: 0.8rem;">Capacitación y concienciación</li>
+                    <li style="margin-bottom: 0.8rem;">Auditorías internas</li>
+                </ul>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="card-title">Auditoría de Certificación</h3>
+                </div>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;">Auditoría de etapa 1 (documental)</li>
+                    <li style="margin-bottom: 0.8rem;">Auditoría de etapa 2 (in situ)</li>
+                    <li style="margin-bottom: 0.8rem;">Resolución de no conformidades</li>
+                    <li style="margin-bottom: 0.8rem;">Emisión del certificado</li>
+                </ul>
+            </div>
+            
+            <div class="card grid-item" style="animation-delay: 0.8s">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-yellow));">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="card-title">Mantenimiento</h3>
+                </div>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.8rem;">Auditorías de vigilancia anuales</li>
+                    <li style="margin-bottom: 0.8rem;">Revisión del SGSI por la dirección</li>
+                    <li style="margin-bottom: 0.8rem;">Auditoría de recertificación (cada 3 años)</li>
+                    <li style="margin-bottom: 0.8rem;">Mejora continua del sistema</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Beneficios -->
+        <div class="card" style="margin-top: 4rem; animation: fadeInUp 0.6s ease;">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent-cyan);">
+                <i class="fas fa-award"></i> Beneficios de la Certificación
+            </h3>
+            <div class="grid grid-3" style="gap: 2rem;">
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: rgba(59, 130, 246, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 2px solid rgba(59, 130, 246, 0.3);">
+                        <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--accent-blue);"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.8rem;">Confianza del Cliente</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Demuestra compromiso con la seguridad de la información</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 2px solid rgba(16, 185, 129, 0.3);">
+                        <i class="fas fa-balance-scale" style="font-size: 2rem; color: var(--accent-green);"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.8rem;">Cumplimiento Legal</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Satisface requisitos regulatorios como GDPR, LOPD, etc.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: rgba(139, 92, 246, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 2px solid rgba(139, 92, 246, 0.3);">
+                        <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--accent-purple);"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.8rem;">Ventaja Competitiva</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Diferénciate en licitaciones y concursos públicos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="font-size: 1.8rem; margin-bottom: 1.5rem;">SGSI Evolution</div>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    Experiencia interactiva para dominar ISO 27001 e ISO 27002 con animaciones espectaculares y juego educativo.
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3>Navegación</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#iso27001"><i class="fas fa-book"></i> ISO 27001</a></li>
+                    <li><a href="#iso27002"><i class="fas fa-tools"></i> ISO 27002</a></li>
+                    <li><a href="#juego"><i class="fas fa-gamepad"></i> Juego Interactivo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Recursos</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-download"></i> Plantillas SGSI</a></li>
+                    <li><a href="#"><i class="fas fa-check-circle"></i> Checklists</a></li>
+                    <li><a href="#"><i class="fas fa-video"></i> Tutoriales</a></li>
+                    <li><a href="#"><i class="fas fa-file-pdf"></i> Guías PDF</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@sgsievolution.com"><i class="fas fa-envelope"></i> Email</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Soporte</a></li>
+                    <li><a href="#"><i class="fas fa-hands-helping"></i> Consultoría</a></li>
+                    <li><a href="#"><i class="fas fa-graduation-cap"></i> Formación</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2024 SGSI Evolution - Experiencia Interactiva. Todos los derechos reservados.<br>
+            <span style="color: var(--accent-cyan);">Con ❤️ para profesionales de seguridad</span>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de partículas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Posición aleatoria
+                const size = Math.random() * 4 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                const colors = ['#3b82f6', '#06b6d4', '#8b5cf6'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.background = color;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            // Navbar effect
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animación escalonada para grid items
+                    if (entry.target.classList.contains('grid-item')) {
+                        const delay = entry.target.style.animationDelay || '0s';
+                        entry.target.style.animation = `fadeInUp 0.6s ease ${delay} forwards`;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .grid-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // PDCA Data
+        const pdcaData = [
+            {
+                title: "Planificar",
+                description: "Establecer el contexto de la organización, definir la política de seguridad, identificar riesgos y establecer objetivos de seguridad.",
+                deliverables: [
+                    {title: "Documentación", desc: "Política de Seguridad, Alcance del SGSI, Inventario de Activos"},
+                    {title: "Análisis", desc: "Evaluación de Riesgos, Plan de Tratamiento, Declaración de Aplicabilidad"}
+                ]
+            },
+            {
+                title: "Hacer",
+                description: "Implementar las políticas, procedimientos y controles de seguridad seleccionados conforme al plan definido.",
+                deliverables: [
+                    {title: "Implementación", desc: "Controles de acceso, cifrado, copias de seguridad, formación"},
+                    {title: "Operación", desc: "Gestión de recursos, control de documentos, formación del personal"}
+                ]
+            },
+            {
+                title: "Verificar",
+                description: "Monitorizar y medir la eficacia del SGSI mediante indicadores, métricas y auditorías internas periódicas.",
+                deliverables: [
+                    {title: "Auditorías", desc: "Auditorías internas, revisión por la dirección, métricas de seguridad"},
+                    {title: "Registros", desc: "Logs de seguridad, reportes de incidentes, evidencias de cumplimiento"}
+                ]
+            },
+            {
+                title: "Actuar",
+                description: "Tomar acciones correctivas y preventivas basadas en los hallazgos para mejorar continuamente el SGSI.",
+                deliverables: [
+                    {title: "Mejora", desc: "Acciones correctivas, preventivas, actualización de riesgos"},
+                    {title: "Adaptación", desc: "Cambios en el SGSI, nuevas amenazas, actualizaciones normativas"}
+                ]
+            }
+        ];
+
+        function showPDCADetail(index) {
+            // Update active state
+            document.querySelectorAll('.pdca-phase').forEach((phase, i) => {
+                const circle = phase.querySelector('.pdca-circle');
+                if (i === index) {
+                    phase.classList.add('active');
+                    circle.style.animation = 'bounce 2s infinite';
+                } else {
+                    phase.classList.remove('active');
+                    circle.style.animation = 'none';
+                }
+            });
+
+            // Update detail content
+            const data = pdcaData[index];
+            const detail = document.getElementById('pdca-detail');
+            
+            detail.innerHTML = `
+                <h4>${data.title}</h4>
+                <p style="color: var(--text-secondary); margin: 1.5rem 0;">
+                    ${data.description}
+                </p>
+                <div class="grid grid-2" style="gap: 1.5rem; margin-top: 2rem;">
+                    ${data.deliverables.map(item => `
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; border: 2px solid rgba(59, 130, 246, 0.3);">
+                            <div style="color: var(--accent-blue); font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle"></i> ${item.title}
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                                ${item.desc}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Add animation
+            detail.style.animation = 'none';
+            setTimeout(() => {
+                detail.style.animation = 'fadeInUp 0.6s ease';
+            }, 10);
+        }
+
+        // Juego Interactivo
+        const gameScenarios = [
+            {
+                scenario: "Un desarrollador ha subido accidentalmente claves de API a un repositorio público de GitHub. ¿Qué control de la ISO 27002 mitigaría mejor este riesgo?",
+                options: [
+                    "Implementar cifrado de base de datos",
+                    "Configurar un sistema de gestión de secretos (Vault)",
+                    "Instalar CCTV en las oficinas",
+                    "Actualizar el firewall perimetral"
+                ],
+                correct: 1,
+                explanation: "✅ Correcto! El control A.8.2.3 de ISO 27002 recomienda la gestión segura de secretos. Un sistema como HashiCorp Vault previene la exposición de credenciales en repositorios de código.",
+                category: "Gestión de Secretos",
+                difficulty: "Media"
+            },
+            {
+                scenario: "Se detectó acceso físico no autorizado al centro de datos. ¿Qué control de la ISO 27001 sería más apropiado?",
+                options: [
+                    "Implementar autenticación multifactor en los servidores",
+                    "Establecer controles de acceso físico con lectores biométricos",
+                    "Realizar backups diarios de los sistemas",
+                    "Instalar software antivirus en todas las estaciones"
+                ],
+                correct: 1,
+                explanation: "✅ Excelente! El control A.11.1.2 de ISO 27001 establece requisitos para controles de acceso físico. Los lectores biométricos proporcionan un nivel alto de seguridad para áreas sensibles.",
+                category: "Seguridad Física",
+                difficulty: "Fácil"
+            },
+            {
+                scenario: "Una vulnerabilidad crítica fue descubierta en una librería open source utilizada en producción. ¿Qué proceso del SGSI debe activarse?",
+                options: [
+                    "Proceso de gestión de incidentes",
+                    "Proceso de gestión de vulnerabilidades",
+                    "Proceso de backup y recuperación",
+                    "Proceso de formación de usuarios"
+                ],
+                correct: 1,
+                explanation: "✅ Perfecto! El control A.12.6.1 de ISO 27002 establece la gestión de vulnerabilidades técnicas. Este proceso incluye identificación, evaluación y remediación de vulnerabilidades.",
+                category: "Gestión de Vulnerabilidades",
+                difficulty: "Difícil"
+            },
+            {
+                scenario: "Un empleado necesita acceso remoto a sistemas críticos. ¿Qué controles deben implementarse?",
+                options: [
+                    "Solo VPN corporativa",
+                    "VPN + Autenticación MFA + Política de teletrabajo",
+                    "Acceso directo sin restricciones",
+                    "Solo correo electrónico corporativo"
+                ],
+                correct: 1,
+                explanation: "✅ Correcto! Para acceso remoto seguro se requiere: VPN cifrada, autenticación multifactor y una política de teletrabajo que establezca responsabilidades y controles.",
+                category: "Acceso Remoto",
+                difficulty: "Media"
+            },
+            {
+                scenario: "¿Qué documento es obligatorio en ISO 27001 y lista todos los controles aplicables?",
+                options: [
+                    "Política de Seguridad",
+                    "Declaración de Aplicabilidad (SoA)",
+                    "Plan de Continuidad del Negocio",
+                    "Registro de Incidentes"
+                ],
+                correct: 1,
+                explanation: "✅ Exacto! La Declaración de Aplicabilidad (SoA) es un documento obligatorio que lista los 93 controles del Anexo A y justifica cuáles se aplican o no en la organización.",
+                category: "Documentación SGSI",
+                difficulty: "Fácil"
+            }
+        ];
+
+        let currentGame = null;
+        let score = 0;
+        let totalQuestions = 0;
+        let correctAnswers = 0;
+
+        function startNewGame() {
+            currentGame = Math.floor(Math.random() * gameScenarios.length);
+            const game = gameScenarios[currentGame];
+            
+            document.getElementById('game-scenario-text').textContent = game.scenario;
+            document.getElementById('game-category').textContent = `Categoría: ${game.category}`;
+            document.getElementById('game-difficulty').textContent = `Dificultad: ${game.difficulty}`;
+            document.getElementById('game-score').textContent = `Puntaje: ${score}`;
+            
+            const optionsDiv = document.getElementById('game-options');
+            optionsDiv.innerHTML = game.options.map((option, i) => `
+                <div class="game-option" onclick="selectOption(${i}, this)">
+                    <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+                    <div>${option}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('game-result').innerHTML = '';
+            document.getElementById('game-result').className = 'game-result';
+            
+            // Reset selection
+            document.querySelectorAll('.game-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+                opt.style.pointerEvents = 'auto';
+            });
+        }
+
+        function selectOption(index, element) {
+            if (currentGame === null) return;
+            
+            const game = gameScenarios[currentGame];
+            const options = document.querySelectorAll('.game-option');
+            const resultDiv = document.getElementById('game-result');
+            
+            // Disable all options
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected option
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            totalQuestions++;
+            
+            if (index === game.correct) {
+                element.classList.add('correct');
+                correctAnswers++;
+                score += game.difficulty === 'Fácil' ? 10 : game.difficulty === 'Media' ? 20 : 30;
+                
+                resultDiv.innerHTML = `
+                    <div class="result-icon" style="color: var(--accent-green);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 style="color: var(--accent-green); margin-bottom: 1rem;">¡Respuesta Correcta!</h3>
+                    <p style="color: var(--text-secondary); text-align: center;">
+                        ${game.explanation}
+                    </p>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                        <span class="badge badge-green">+${game.difficulty === 'Fácil' ? 10 : game.difficulty === 'Media' ? 20 : 30} puntos</span>
+                        <span class="badge badge-blue">Precisión: ${Math.round((correctAnswers/totalQuestions)*100)}%</span>
+                    </div>
+                `;
+                resultDiv.classList.add('result-success');
+            } else {
+                element.classList.add('incorrect');
+                options[game.correct].classList.add('correct');
+                
+                resultDiv.innerHTML = `
+                    <div class="result-icon" style="color: #ef4444;">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3 style="color: #ef4444; margin-bottom: 1rem;">Respuesta Incorrecta</h3>
+                    <p style="color: var(--text-secondary); text-align: center;">
+                        ${game.explanation}
+                    </p>
+                    <div style="margin-top: 1.5rem;">
+                        <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 2px solid rgba(239, 68, 68, 0.4);">
+                            La respuesta correcta era: ${String.fromCharCode(65 + game.correct)}
+                        </span>
+                    </div>
+                `;
+                resultDiv.classList.add('result-error');
+            }
+            
+            // Update score display
+            document.getElementById('game-score').textContent = `Puntaje: ${score}`;
+            
+            // Update stats
+            updateStats();
+        }
+
+        function showHint() {
+            if (currentGame === null) {
+                alert('¡Primero comienza un nuevo juego!');
+                return;
+            }
+            
+            const game = gameScenarios[currentGame];
+            const resultDiv = document.getElementById('game-result');
+            
+            resultDiv.innerHTML = `
+                <div class="result-icon" style="color: var(--accent-yellow);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 style="color: var(--accent-yellow); margin-bottom: 1rem;">Pista</h3>
+                <p style="color: var(--text-secondary); text-align: center;">
+                    Esta pregunta está relacionada con: <strong>${game.category}</strong><br>
+                    Dificultad: <strong>${game.difficulty}</strong>
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge" style="background: rgba(245, 158, 11, 0.2); color: var(--accent-yellow); border: 2px solid rgba(245, 158, 11, 0.4);">
+                        Usa los conceptos aprendidos en las secciones anteriores
+                    </span>
+                </div>
+            `;
+            resultDiv.className = 'game-result';
+            resultDiv.style.background = 'rgba(245, 158, 11, 0.1)';
+            resultDiv.style.border = '2px solid rgba(245, 158, 11, 0.3)';
+        }
+
+        function nextScenario() {
+            // Enable options for next question
+            document.querySelectorAll('.game-option').forEach(opt => {
+                opt.style.pointerEvents = 'auto';
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Clear result
+            document.getElementById('game-result').innerHTML = '';
+            document.getElementById('game-result').className = 'game-result';
+            
+            // Get new random scenario
+            let newGame;
+            do {
+                newGame = Math.floor(Math.random() * gameScenarios.length);
+            } while (newGame === currentGame && gameScenarios.length > 1);
+            
+            currentGame = newGame;
+            const game = gameScenarios[currentGame];
+            
+            document.getElementById('game-scenario-text').textContent = game.scenario;
+            document.getElementById('game-category').textContent = `Categoría: ${game.category}`;
+            document.getElementById('game-difficulty').textContent = `Dificultad: ${game.difficulty}`;
+            
+            const optionsDiv = document.getElementById('game-options');
+            optionsDiv.innerHTML = game.options.map((option, i) => `
+                <div class="game-option" onclick="selectOption(${i}, this)">
+                    <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+                    <div>${option}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const accuracy = totalQuestions > 0 ? Math.round((correctAnswers/totalQuestions)*100) : 0;
+            
+            // Update score display elements
+            document.getElementById('correct-answers').textContent = correctAnswers;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('accuracy').textContent = `${accuracy}%`;
+            
+            // Update visual elements
+            const correctEl = document.getElementById('correct-answers');
+            const totalEl = document.getElementById('total-questions');
+            const accuracyEl = document.getElementById('accuracy');
+            
+            // Add animation
+            correctEl.style.animation = 'bounce 0.5s ease';
+            totalEl.style.animation = 'bounce 0.5s ease';
+            accuracyEl.style.animation = 'bounce 0.5s ease';
+            
+            setTimeout(() => {
+                correctEl.style.animation = '';
+                totalEl.style.animation = '';
+                accuracyEl.style.animation = '';
+            }, 500);
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = item.querySelector('.accordion-icon');
+            
+            if (item.classList.contains('active')) {
+                item.classList.remove('active');
+                content.style.maxHeight = '0';
+            } else {
+                // Close other open items
+                document.querySelectorAll('.accordion-item.active').forEach(openItem => {
+                    if (openItem !== item) {
+                        openItem.classList.remove('active');
+                        openItem.querySelector('.accordion-content').style.maxHeight = '0';
+                    }
+                });
+                
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        // Utility functions
+        function scrollToSection(selector) {
+            document.querySelector(selector).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create particles
+            createParticles();
+            
+            // Set initial PDCA detail
+            showPDCADetail(0);
+            
+            // Open first accordion item
+            const firstAccordion = document.querySelector('.accordion-item');
+            if (firstAccordion) {
+                firstAccordion.classList.add('active');
+                const content = firstAccordion.querySelector('.accordion-content');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+            
+            // Initialize game
+            startNewGame();
+            
+            // Add hover effect to social links
+            document.querySelectorAll('.social-link').forEach(link => {
+                link.style.cssText = `
+                    width: 45px;
+                    height: 45px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text);
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                `;
+                
+                link.addEventListener('mouseenter', function() {
+                    this.style.background = 'var(--gradient-1)';
+                    this.style.transform = 'translateY(-5px) rotate(5deg)';
+                    this.style.boxShadow = '0 10px 20px rgba(59, 130, 246, 0.3)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.background = 'rgba(255, 255, 255, 0.05)';
+                    this.style.transform = 'translateY(0) rotate(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Initialize stats
+            updateStats();
+        });
+
+        // Parallax effect for hero orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.hero-orb');
+            
+            orbs.forEach((orb, index) => {
+                const rate = scrolled * (index * 0.1 + 0.05);
+                orb.style.transform = `translateY(${rate}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
